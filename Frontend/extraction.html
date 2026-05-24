@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invoice Extraction</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <nav class="topbar">
+    <a class="brand" href="index.html">
+      <img src="assets/logo.png" alt="" aria-hidden="true">
+      <span>Invoxen</span>
+    </a>
+
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="upload.html">Upload</a></li>
+      <li><a class="active" href="extraction.html">Extraction</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="insights.html">Insights</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+  </nav>
+
+  <main class="split-screen">
+    <section class="document-view card">
+      <div class="section-heading">
+        <h1>Uploaded Invoice</h1>
+        <span id="extractionStatus" class="status-pill">Waiting</span>
+      </div>
+      <img
+        id="extractionImage"
+        src=""
+        alt="Uploaded invoice"
+        hidden
+      >
+      <div
+        id="extractionPdf"
+        class="pdf-preview document-pdf-preview"
+        hidden
+      >
+        <strong>PDF invoice uploaded</strong>
+        <span id="extractionPdfName"></span>
+      </div>
+      <div class="extraction-actions">
+        <a class="button primary" href="dashboard.html">Dashboard</a>
+      </div>
+    </section>
+
+    <section class="extraction-panel card">
+      <h1>AI Extraction Panel</h1>
+
+      <div class="metadata-block info-block">
+        <h2>Metadata</h2>
+        <p><strong>Merchant:</strong> <span id="extractionMerchant">-</span></p>
+        <p><strong>Date:</strong> <span id="extractionDate">-</span></p>
+        <p><strong>Invoice ID:</strong> <span id="extractionInvoiceId">-</span></p>
+        <p><strong>Currency:</strong> <span id="extractionCurrency">-</span></p>
+      </div>
+
+      <div class="tax-block info-block">
+        <h2>Tax Breakdown</h2>
+        <p>Subtotal: Rs. <span id="extractionSubtotal">-</span></p>
+        <p>GST: Rs. <span id="extractionGst">-</span></p>
+        <strong>Total: Rs. <span id="extractionTotal">-</span></strong>
+      </div>
+
+      <div class="items-table">
+        <h2>Purchased Items</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Qty</th>
+              <th>Price</th>
+            </tr>
+          </thead>
+          <tbody id="extractionItems"></tbody>
+        </table>
+      </div>
+
+      <span id="extractionCategory" class="category-badge general">-</span>
+
+      <h2>Extracted Raw Text</h2>
+      <pre
+        id="extractionRawText"
+        class="raw-text"
+      >No OCR text loaded.</pre>
+    </section>
+  </main>
+</body>
+</html>
